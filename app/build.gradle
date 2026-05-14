@@ -1,0 +1,44 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.smarttv.youtubetvpro'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.smarttv.youtubetvpro"
+        minSdk 21          // Android 5.0 — covers all modern Smart TVs
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            signingConfig signingConfigs.debug   // swap for your keystore when publishing
+        }
+        debug {
+            debuggable true
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    // TV-optimized build
+    splits {
+        abi {
+            enable false
+        }
+    }
+}
+
+dependencies {
+    // No extra dependencies needed — pure Android SDK only
+}
